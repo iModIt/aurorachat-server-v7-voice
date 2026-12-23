@@ -6,17 +6,12 @@ const voice = require('./voice')
 
 const voiceReady = voice.init()
 
-/**
- * @param {import('./core')} core
- * @param {Number} port
- */
 const WSServer = function(core, port) {
     const server = new ws.WebSocketServer({
         port,
         maxPayload: 5 * 1024 * 1024
     }, () => console.log('WS server on port', port))
 
-    // Live voice participants are tracked separately from text-room membership.
     const voiceParticipants = new Map()
 
     function send(socket, message) {
@@ -234,7 +229,6 @@ const WSServer = function(core, port) {
                             const previousRoom = client.room
                             const response = v7(client, command, args)
 
-                            // Changing or leaving a text room also disconnects live voice.
                             if(client.room !== previousRoom && voiceParticipant) {
                                 leaveVoice(voiceParticipant)
                                 voiceParticipant = null
