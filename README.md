@@ -1,5 +1,7 @@
 # Aurorachat V7 Server #
 
+Voice Chat and Voice Recording Fork based on https://github.com/googtendo/aurorachat-server-v7
+
 This server is still in development, expect bugs.  
 If you find any, please report them in the issues tab.
 
